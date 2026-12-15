@@ -1,0 +1,37 @@
+{
+ "mu": {
+  "temperature_2m_max": 22.317134382842802,
+  "temperature_2m_min": 11.269062286105408,
+  "temperature_2m_mean": 17.014808160316374,
+  "relative_humidity_2m_mean": 40.92326412654955,
+  "pressure_msl_mean": 1014.2303378583922,
+  "cloud_cover_mean": 29.107137424899232,
+  "wind_speed_10m_max": 12.647433264887063,
+  "precipitation_sum": 0.9019621263974447
+ },
+ "sd": {
+  "temperature_2m_max": 11.112062508057939,
+  "temperature_2m_min": 10.355909075102618,
+  "temperature_2m_mean": 10.980241920177699,
+  "relative_humidity_2m_mean": 19.82982696953359,
+  "pressure_msl_mean": 6.7983550090572225,
+  "cloud_cover_mean": 28.48749675876967,
+  "wind_speed_10m_max": 4.545827017545172,
+  "precipitation_sum": 2.957226762447401
+ },
+ "input_cols": [
+  "temperature_2m_max",
+  "temperature_2m_min",
+  "temperature_2m_mean",
+  "relative_humidity_2m_mean",
+  "pressure_msl_mean",
+  "cloud_cover_mean",
+  "wind_speed_10m_max",
+  "precipitation_sum",
+  "doy_sin",
+  "doy_cos",
+  "is_0",
+  "is_1",
+  "is_2"
+ ]
+}

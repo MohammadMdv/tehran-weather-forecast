@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>پیش‌بینی هوای فردای تهران</title>
+  <script>
+    // اول service worker (sw.js) فعال می‌شود تا نصب Gradio در مرورگر درست انجام شود، بعد Gradio-Lite بارگذاری می‌شود
+    (async () => {
+      if ('serviceWorker' in navigator) {
+        await navigator.serviceWorker.register('sw.js');
+        await navigator.serviceWorker.ready;
+        if (!navigator.serviceWorker.controller) {
+          await new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
+        }
+      }
+      // Gradio-Lite فایل‌ها را داخل یک worker دریافت می‌کند که آدرس نسبی را نمی‌فهمد
+      document.querySelectorAll('gradio-file[url]').forEach((el) =>
+        el.setAttribute('url', new URL(el.getAttribute('url'), location.href).href));
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.src = 'https://cdn.jsdelivr.net/npm/@gradio/lite@5.45.0/dist/lite.js';
+      document.head.appendChild(s);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gradio/lite@5.45.0/dist/lite.css" />
+  <style>
+    /* فونت پیش‌فرض جدول و برچسب‌ها monospace است و حروف فارسی را جدا جدا نشان می‌دهد */
+    gradio-lite table td, gradio-lite table th, gradio-lite table span, gradio-lite .output-class,
+    gradio-lite dl, gradio-lite dd, gradio-lite dt { font-family: Tahoma, system-ui, sans-serif !important; }
+  </style>
+</head>
+<body>
+  <!-- Gradio-Lite: اپ پایتون app.py داخل مرورگر (Pyodide) اجرا می‌شود -->
+  <gradio-lite>
+    <gradio-requirements>
+pandas
+    </gradio-requirements>
+    <gradio-file name="app.py" url="app.py" entrypoint></gradio-file>
+    <gradio-file name="weights.npz" url="weights.npz"></gradio-file>
+    <gradio-file name="norm.json" url="norm.json"></gradio-file>
+  </gradio-lite>
+</body>
+</html>
